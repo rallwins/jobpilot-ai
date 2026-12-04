@@ -41,6 +41,7 @@ export async function updateSession(request: NextRequest) {
     const protectedPrefixes = [
       "/dashboard",
       "/jobs",
+      "/saved",
       "/applications",
       "/resumes",
       "/preferences",

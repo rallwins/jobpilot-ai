@@ -49,6 +49,12 @@ class Settings(BaseSettings):
     default_freshness_hours: int = Field(default=48, alias="DEFAULT_FRESHNESS_HOURS")
     api_rate_limit_per_minute: int = Field(default=60, alias="API_RATE_LIMIT_PER_MINUTE")
 
+    llm_provider: str = Field(default="mock", alias="LLM_PROVIDER")
+    embedding_provider: str = Field(default="mock", alias="EMBEDDING_PROVIDER")
+    resend_api_key: str = Field(default="", alias="RESEND_API_KEY")
+    resend_from_email: str = Field(default="", alias="RESEND_FROM_EMAIL")
+    digest_to_email: str = Field(default="", alias="DIGEST_TO_EMAIL")
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

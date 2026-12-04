@@ -4,12 +4,14 @@ import { ReactNode } from "react";
 const NAV = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/jobs", label: "Discover" },
+  { href: "/saved", label: "Saved" },
   { href: "/applications", label: "Applications" },
   { href: "/resumes", label: "Resumes" },
   { href: "/profile", label: "Profile" },
   { href: "/preferences", label: "Preferences" },
   { href: "/notifications", label: "Notifications" },
   { href: "/executions", label: "Executions" },
+  { href: "/admin", label: "Admin" },
 ];
 
 export function AppShell({

@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { createClient } from "@/lib/supabase/server";
 import { ApplicationActions } from "@/components/application-actions";
+import { AssistPanel } from "@/components/assist-panel";
 import type { ApplicationRow, JobMatchRow, JobRow } from "@/lib/types";
 
 export default async function JobDetailPage({
@@ -98,6 +99,16 @@ export default async function JobDetailPage({
         <ApplicationActions
           jobId={id}
           application={appRow}
+        />
+
+        <AssistPanel
+          jobId={id}
+          jobTitle={jobRow.title}
+          companyName={jobRow.company_name}
+          description={jobRow.description}
+          locationRaw={jobRow.location_raw}
+          workArrangement={jobRow.work_arrangement}
+          freshnessClass={jobRow.freshness_class}
         />
 
         {jobRow.description ? (
