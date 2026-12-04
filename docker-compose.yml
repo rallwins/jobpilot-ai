@@ -1,0 +1,36 @@
+# JobPilot AI — local development compose (PHASE 0 stub)
+# Supabase is typically cloud-hosted; local API/worker only here.
+# Full local Postgres optional later via supabase CLI.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      APP_ENV: development
+      APP_TIMEZONE: Asia/Kolkata
+    volumes:
+      - ./services/api:/app
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    profiles:
+      - backend
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    env_file:
+      - .env
+    environment:
+      APP_ENV: development
+      APP_TIMEZONE: Asia/Kolkata
+    volumes:
+      - ./services/worker:/app
+      - ./services/api:/api
+    profiles:
+      - backend

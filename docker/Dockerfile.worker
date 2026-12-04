@@ -1,0 +1,21 @@
+# JobPilot AI Worker — Dockerfile (scaffold; job runners land in Phase 2/6)
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    APP_TIMEZONE=Asia/Kolkata
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY services/worker/requirements.txt* ./
+RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
+
+COPY services/worker/ ./
+COPY services/api/ /api/
+
+# One-shot entrypoints invoked by external cron / compose run
+CMD ["python", "-m", "app.jobs.discovery"]

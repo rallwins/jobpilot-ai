@@ -1,0 +1,25 @@
+%% JobPilot AI — System context (PHASE 0)
+%% Render with Mermaid-compatible viewers
+
+flowchart TB
+  User[Candidate User]
+  Web[Next.js Web - Vercel]
+  API[FastAPI API - Container]
+  Worker[Python Worker - Container]
+  Cron[External Scheduler UTC]
+  SB[(Supabase Postgres Auth Storage pgvector)]
+  LLM[LLM Providers]
+  Resend[Resend Email]
+  Sources[Authorized Job Sources]
+
+  User --> Web
+  Web --> SB
+  Web --> API
+  API --> SB
+  Cron -->|CRON_SECRET| Worker
+  Worker --> SB
+  Worker --> Sources
+  Worker --> LLM
+  Worker --> Resend
+  API --> LLM
+  API --> Resend
