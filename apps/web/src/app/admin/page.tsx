@@ -60,10 +60,10 @@ export default function AdminPage() {
     setRunning(true);
     setMessage(null);
     setError(null);
-    const api = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-    // Uses public health check only if cron secret is not in browser — instruct operator
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+    // Cron secret must stay server-side — instruct operator how to trigger discovery.
     setError(
-      "Discovery requires CRON_SECRET on the API host. Trigger via GitHub Actions or: curl -X POST $API/internal/discovery/run -H 'X-Cron-Secret: …'",
+      `Discovery requires CRON_SECRET on the API host. Trigger via GitHub Actions or: curl -X POST ${apiBase}/internal/discovery/run -H 'X-Cron-Secret: …'`,
     );
     setRunning(false);
     setMessage(`API health: ${JSON.stringify(health)}`);

@@ -15,7 +15,7 @@ export const DEFAULT_PROFILE = {
     "Cloud security, governance and architecture",
     "Technical project and stakeholder management",
   ],
-} as const;
+};
 
 export const DEFAULT_PREFERENCES = {
   target_roles: {
@@ -70,4 +70,4 @@ export const DEFAULT_PREFERENCES = {
     naukri: false,
     manual: true,
   },
-} as const;
+};

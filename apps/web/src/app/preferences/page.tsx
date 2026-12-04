@@ -10,9 +10,17 @@ import { createClient } from "@/lib/supabase/client";
 import { DEFAULT_PREFERENCES } from "@/lib/defaults";
 
 type Preferences = {
-  target_roles: typeof DEFAULT_PREFERENCES.target_roles;
-  locations: typeof DEFAULT_PREFERENCES.locations;
-  match_weights: typeof DEFAULT_PREFERENCES.match_weights;
+  target_roles: {
+    primary: string[];
+    secondary: string[];
+    third: string[];
+  };
+  locations: {
+    preferred: string[];
+    exclude_relocation_by_default: boolean;
+    exclude_hybrid_outside_preferred_unless_approved: boolean;
+  };
+  match_weights: Record<string, number>;
   min_match_score: number;
   freshness_hours: number;
   email_digest_enabled: boolean;
