@@ -58,15 +58,9 @@ Health: `GET http://localhost:8000/health`
 
 ## Tests
 
-From `services/api` (pytest path configured in `pyproject.toml`):
+From `services/api`:
 
 ```bash
 source .venv/bin/activate
-pytest ../../tests/unit -q
-```
-
-Or:
-
-```bash
-cd services/api && uv run pytest ../../tests/unit -q
+pytest ../../tests/unit -c ../../tests/pytest.ini -q
 ```

@@ -9,7 +9,8 @@ AI-powered job discovery, matching, and application **management** platform.
 | Timezone | Asia/Kolkata |
 | Discovery | 08:00 & 16:00 IST (`30 2` / `30 10` UTC) |
 | Email digest | 08:15 & 16:15 IST (`45 2` / `45 10` UTC) |
-| Current phase | **PHASE 4 complete — continuing Phase 5+** |
+| Current phase | **Phases 0–7 complete (MVP)** |
+| Repo | https://github.com/rallwins/jobpilot-ai |
 
 ---
 
@@ -22,9 +23,9 @@ AI-powered job discovery, matching, and application **management** platform.
 | 2 | FastAPI, adapters, normalization, persistence | Done |
 | 3 | Deduplication, dates, application history | Done |
 | 4 | Resumes, AI matching, scoring | Done |
-| 5 | Dashboard, filters, application tracker | In progress |
-| 6 | Resend, schedules, digests, monitoring | Not started |
-| 7 | Hardening, tests, CI/CD, deploy | Not started |
+| 5 | Dashboard, filters, application tracker | Done |
+| 6 | Resend, schedules, digests, monitoring | Done |
+| 7 | Hardening, tests, CI/CD, deploy | Done |
 
 ---
 
