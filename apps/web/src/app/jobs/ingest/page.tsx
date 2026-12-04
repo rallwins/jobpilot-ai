@@ -54,7 +54,7 @@ export default function ManualIngestPage() {
       return;
     }
 
-    const res = await fetch(`${api}/jobs/ingest`, {
+    const res = await fetch(`${api}/jobs/manual`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

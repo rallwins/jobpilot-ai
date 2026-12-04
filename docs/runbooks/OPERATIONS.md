@@ -10,7 +10,7 @@
 ## Manual triggers
 
 ```bash
-curl -X POST "$API_PUBLIC_URL/internal/run-discovery" \
+curl -X POST "$API_PUBLIC_URL/internal/discovery/run" \
   -H "X-Cron-Secret: $CRON_SECRET" -H "Content-Type: application/json" -d '{}'
 
 curl -X POST "$API_PUBLIC_URL/internal/send-digest" \

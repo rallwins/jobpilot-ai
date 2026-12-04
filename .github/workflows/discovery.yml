@@ -41,7 +41,7 @@ jobs:
           API_PUBLIC_URL: ${{ secrets.API_PUBLIC_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl -fsS -X POST "$API_PUBLIC_URL/internal/run-discovery" \
+          curl -fsS -X POST "$API_PUBLIC_URL/internal/discovery/run" \
             -H "X-Cron-Secret: $CRON_SECRET" \
             -H "Content-Type: application/json" \
             -d '{}'

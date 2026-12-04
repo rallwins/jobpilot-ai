@@ -203,7 +203,7 @@ IST has no DST; UTC offsets are stable year-round.
 GitHub ──CI──▶ Vercel (web)
            └─▶ Container registry ──▶ API + Worker
 Supabase ── Postgres / Auth / Storage
-External Cron ──▶ POST /internal/run-discovery | /internal/send-digest
+External Cron ──▶ POST /internal/discovery/run | /internal/send-digest
                   (HMAC or shared secret)
 ```
 

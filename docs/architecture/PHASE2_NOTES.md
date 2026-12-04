@@ -25,7 +25,7 @@ pytest ../../tests/unit -q
 ## Internal discovery
 
 ```bash
-curl -X POST http://localhost:8000/internal/run-discovery \
+curl -X POST http://localhost:8000/internal/discovery/run \
   -H "X-Cron-Secret: $CRON_SECRET" \
   -H "Content-Type: application/json" \
   -d '{}'
