@@ -1,6 +1,7 @@
-"""Job source adapter contract (PHASE 0).
+"""Job source adapter contract.
 
-Implementations land in Phase 2. This module defines the shared interface only.
+Implementations live alongside this module. Never invent posting dates.
+Never auto-submit applications.
 """
 
 from __future__ import annotations
@@ -64,6 +65,32 @@ class ValidationResult:
     ok: bool
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+
+
+@dataclass
+class AdapterFetchStatus:
+    """Optional status returned by credential-gated stubs."""
+
+    status: str  # ok | misconfigured | error
+    detail: str | None = None
+
+
+def basic_validate(job: NormalizedJob) -> ValidationResult:
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not (job.title or "").strip():
+        errors.append("title is required")
+    if not (job.company_name or "").strip():
+        errors.append("company_name is required")
+    if not (job.canonical_url or "").strip():
+        errors.append("canonical_url is required")
+    if not (job.apply_url or "").strip():
+        errors.append("apply_url is required")
+    if job.posted_at is not None and not job.posted_at_verified:
+        warnings.append("posted_at present but not verified; freshness will be date_unverified")
+    if job.posted_at is None and job.posted_at_verified:
+        errors.append("posted_at_verified=True requires posted_at")
+    return ValidationResult(ok=not errors, errors=errors, warnings=warnings)
 
 
 @runtime_checkable

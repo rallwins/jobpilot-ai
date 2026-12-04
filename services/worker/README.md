@@ -1,14 +1,31 @@
 # JobPilot Worker (`services/worker`)
 
-Scheduled discovery and email digest jobs. **Implementation starts in Phase 2 (skeleton) and Phase 6 (schedules + Resend).**
+Scheduled discovery and email digest jobs.
 
-Cron (UTC, IST has no DST):
+Timezone: **Asia/Kolkata** (IST has no DST).
 
-| Job | Cron |
-|-----|------|
-| Discovery 08:00 IST | `30 2 * * *` |
-| Discovery 16:00 IST | `30 10 * * *` |
-| Digest 08:15 IST | `45 2 * * *` |
-| Digest 16:15 IST | `45 10 * * *` |
+| Job | IST | Cron (UTC) |
+|-----|-----|------------|
+| Discovery | 08:00 / 16:00 | `30 2 * * *` / `30 10 * * *` |
+| Digest | 08:15 / 16:15 | `45 2 * * *` / `45 10 * * *` |
 
-Invoked by external scheduler with `CRON_SECRET`; not hosted as a long-running process on Vercel.
+## Phase 2 entry
+
+Preferred trigger (HTTP):
+
+```bash
+curl -X POST http://localhost:8000/internal/discovery/run \
+  -H "X-Cron-Secret: $CRON_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+Local one-shot CLI (imports API services):
+
+```bash
+# Ensure services/api deps are installed and on PYTHONPATH
+cd services/worker
+PYTHONPATH=../api python -m app.jobs.discovery
+```
+
+Email digests and locking land in Phase 6. Not hosted as a long-running process on Vercel.
