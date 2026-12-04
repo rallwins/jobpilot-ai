@@ -1,0 +1,59 @@
+name: JobPilot scheduled discovery and digest
+
+on:
+  schedule:
+    # 08:00 IST = 02:30 UTC
+    - cron: "30 2 * * *"
+    # 08:15 IST = 02:45 UTC
+    - cron: "45 2 * * *"
+    # 16:00 IST = 10:30 UTC
+    - cron: "30 10 * * *"
+    # 16:15 IST = 10:45 UTC
+    - cron: "45 10 * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "discovery or digest"
+        required: true
+        default: discovery
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve job type
+        id: meta
+        run: |
+          MINUTE=$(date -u +%M)
+          HOUR=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT"
+          elif [ "$MINUTE" = "45" ]; then
+            echo "job=digest" >> "$GITHUB_OUTPUT"
+          else
+            echo "job=discovery" >> "$GITHUB_OUTPUT"
+          fi
+          echo "hour=$HOUR minute=$MINUTE" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger discovery
+        if: steps.meta.outputs.job == 'discovery'
+        env:
+          API_PUBLIC_URL: ${{ secrets.API_PUBLIC_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl -fsS -X POST "$API_PUBLIC_URL/internal/run-discovery" \
+            -H "X-Cron-Secret: $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+
+      - name: Trigger digest
+        if: steps.meta.outputs.job == 'digest'
+        env:
+          API_PUBLIC_URL: ${{ secrets.API_PUBLIC_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          SLOT="ist"
+          curl -fsS -X POST "$API_PUBLIC_URL/internal/send-digest" \
+            -H "X-Cron-Secret: $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "{\"slot\":\"$SLOT\",\"jobs\":[],\"newly_discovered\":0,\"strong_matches\":0}"

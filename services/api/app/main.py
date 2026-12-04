@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health, internal, jobs, matching
+from app.api.routes import digest, health, internal, jobs, matching
 from app.core.logging import configure_logging, get_logger
 from app.core.settings import get_settings
 
@@ -51,6 +51,7 @@ def create_app() -> FastAPI:
     app.include_router(jobs.router)
     app.include_router(matching.router)
     app.include_router(internal.router)
+    app.include_router(digest.router)
     return app
 
 

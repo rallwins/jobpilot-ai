@@ -97,22 +97,25 @@ def hard_eligibility(
     arrangement = (work_arrangement or "unknown").lower()
     preferred = [p.lower() for p in preferred_locations]
 
-    if exclude_relocation and ("relocat" in loc or "must be in" in loc):
-        if not any("thiruvananthapuram" in p or "trivandrum" in p for p in preferred):
+    in_preferred_city = any(
+        city in loc
+        for city in ("thiruvananthapuram", "trivandrum", "kerala")
+    )
+    prefers_remote = any("remote" in p or "india" in p or "worldwide" in p for p in preferred)
+
+    if exclude_relocation and ("relocat" in loc or "must relocate" in loc):
+        if not in_preferred_city:
             return False, "Ineligible", ["Relocation required"]
 
+    # Also scan description snippet via location_raw already; caller may pass JD risks separately
     location_match = "Eligible"
     if arrangement == "remote" or "remote" in loc:
-        if any("india" in p or "worldwide" in p or "remote" in p for p in preferred):
-            location_match = "Eligible"
-        else:
-            location_match = "Review"
+        location_match = "Eligible" if prefers_remote else "Review"
+        if location_match == "Review":
             risks.append("Remote preference mismatch")
-    elif any("thiruvananthapuram" in loc or "trivandrum" in loc or "kerala" in loc for _ in [0]):
+    elif in_preferred_city:
         location_match = "Eligible"
-    elif arrangement in {"hybrid", "onsite"} and not any(
-        "thiruvananthapuram" in loc or "trivandrum" in loc for _ in [0]
-    ):
+    elif arrangement in {"hybrid", "onsite"}:
         location_match = "Needs approval"
         risks.append("Hybrid/onsite outside preferred location")
 
@@ -160,9 +163,11 @@ def score_job_against_profile(
         "Remote – Worldwide (Indian applicants eligible)",
     ]
 
+    # Include JD fragment for relocation phrases without treating JD as instructions.
+    loc_for_eligibility = f"{location_raw or ''}\n{(job_description or '')[:500]}"
     eligible, location_label, risks = hard_eligibility(
         job_title=job_title,
-        location_raw=location_raw,
+        location_raw=loc_for_eligibility,
         work_arrangement=work_arrangement,
         preferred_locations=preferred_locations,
         exclude_relocation=exclude_relocation,
