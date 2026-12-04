@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef7f1;
-  --foreground: #0f2418;
+  --theme: rgb(77 124 15);
+  --background: #f4f7ec;
+  --foreground: #1a2e0a;
   --card: #ffffff;
-  --muted: #5a7264;
-  --border: #c6ddd0;
-  --brand: #1f8a4c;
-  --brand-strong: #146338;
-  --brand-soft: #e3f5ea;
-  --accent: #2f9e6b;
-  --success: #1f7a4c;
+  --muted: #5c6b4a;
+  --border: #d2ddbf;
+  --brand: rgb(77 124 15);
+  --brand-strong: rgb(58 95 10);
+  --brand-soft: rgba(77, 124, 15, 0.12);
+  --accent: rgb(101 163 13);
+  --success: #3f7d1a;
   --warning: #b7791f;
   --danger: #b42318;
 }
@@ -33,10 +34,11 @@
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(31, 138, 76, 0.16), transparent 36%),
-    radial-gradient(circle at top right, rgba(47, 158, 107, 0.12), transparent 30%),
-    linear-gradient(180deg, #f3faf5 0%, #e5f3ea 55%, #d7ecdf 100%);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at top left, rgba(77, 124, 15, 0.18), transparent 36%),
+    radial-gradient(circle at top right, rgba(77, 124, 15, 0.10), transparent 30%),
+    linear-gradient(180deg, #f7faef 0%, #eef4e3 55%, #e5edd6 100%);
   color: var(--foreground);
   font-family: var(--font-source-sans), "Segoe UI", sans-serif;
   min-height: 100vh;
