@@ -9,7 +9,7 @@ AI-powered job discovery, matching, and application **management** platform.
 | Timezone | Asia/Kolkata |
 | Discovery | 08:00 & 16:00 IST (`30 2` / `30 10` UTC) |
 | Email digest | 08:15 & 16:15 IST (`45 2` / `45 10` UTC) |
-| Current phase | **PHASE 2 complete — continuing Phase 3+** |
+| Current phase | **PHASE 3 complete — continuing Phase 4+** |
 
 ---
 
@@ -20,8 +20,8 @@ AI-powered job discovery, matching, and application **management** platform.
 | 0 | Architecture, repo structure, env, plan | Done |
 | 1 | Next.js, Supabase, auth, migrations, profile | Done |
 | 2 | FastAPI, adapters, normalization, persistence | Done |
-| 3 | Deduplication, dates, application history | In progress |
-| 4 | Resumes, AI matching, scoring | Not started |
+| 3 | Deduplication, dates, application history | Done |
+| 4 | Resumes, AI matching, scoring | In progress |
 | 5 | Dashboard, filters, application tracker | In progress |
 | 6 | Resend, schedules, digests, monitoring | Not started |
 | 7 | Hardening, tests, CI/CD, deploy | Not started |

@@ -11,6 +11,7 @@ from typing import Any
 from app.adapters.base import NormalizedJob
 from app.core.logging import get_logger
 from app.core.settings import Settings, get_settings
+from app.services.dedupe import find_level2_duplicate
 from app.services.freshness import classify_freshness
 from app.services.normalize import company_key, location_key, title_key
 
@@ -106,8 +107,37 @@ def upsert_job(
             .execute()
         )
         existing_rows = existing.data or []
-        if existing_rows:
-            prior = existing_rows[0]
+        prior = existing_rows[0] if existing_rows else None
+
+        # Level 2: link cross-platform duplicates to the canonical job
+        if prior is None:
+            candidates_resp = (
+                sb.table("jobs")
+                .select("*")
+                .eq("company_key", row["company_key"])
+                .eq("title_key", row["title_key"])
+                .limit(25)
+                .execute()
+            )
+            level2 = find_level2_duplicate(job, list(candidates_resp.data or []))
+            if level2 and level2.canonical_job_id:
+                found = (
+                    sb.table("jobs")
+                    .select("*")
+                    .eq("id", level2.canonical_job_id)
+                    .limit(1)
+                    .execute()
+                )
+                if found.data:
+                    prior = found.data[0]
+                    logger.info(
+                        "Level-2 dedupe linked %s -> %s (%s)",
+                        job.canonical_url,
+                        prior["id"],
+                        level2.reason,
+                    )
+
+        if prior:
             update_payload = {
                 "title": row["title"],
                 "company_name": row["company_name"],
