@@ -1,0 +1,20 @@
+-- Optional seed applied after first user exists (run manually or via app bootstrap).
+-- Default preference template mirrored from supabase/seed/candidate_profile.json
+
+-- Example (replace USER_UUID):
+-- INSERT INTO public.user_preferences (
+--   user_id, target_roles, locations, digest_email, exclude_relocation
+-- ) VALUES (
+--   'USER_UUID',
+--   '{
+--     "primary": ["AI Solutions Architect","AI Architect","Senior AI Architect","GenAI Solutions Architect"],
+--     "secondary": ["Solutions Architect","Cloud Solutions Architect","Enterprise Architect","Technical Architect"],
+--     "third": ["Project Manager – Cloud","Technical Project Manager","Cloud Delivery Manager"]
+--   }'::jsonb,
+--   '{
+--     "preferred": ["Thiruvananthapuram, Kerala, India","Remote – India","Remote – Worldwide (Indian applicants eligible)"],
+--     "exclude_relocation_by_default": true
+--   }'::jsonb,
+--   NULL,
+--   true
+-- );

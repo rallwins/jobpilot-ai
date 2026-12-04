@@ -1,0 +1,16 @@
+# Supabase local project config (apply migrations via CLI or dashboard SQL editor)
+
+[project]
+id = "jobpilot-ai"
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+
+[storage]
+enabled = true
